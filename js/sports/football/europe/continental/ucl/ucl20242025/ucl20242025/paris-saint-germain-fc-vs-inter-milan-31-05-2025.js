@@ -4,18 +4,18 @@ const EVENT_ICONS_BASE_PATH = '../../../../../../../images/icons/sports/football
 // Helper function to map emojis to image paths
 function getEventIconPath(emoji) {
     switch (emoji) {
-        case 'goal': return `${EVENT_ICONS_BASE_PATH}goal.webp`;
-        case 'sub': return `${EVENT_ICONS_BASE_PATH}substitution.webp`;
-        case 'yellow': return `${EVENT_ICONS_BASE_PATH}yellow-card.webp`;
-        case 'red': return `${EVENT_ICONS_BASE_PATH}red-card.webp`;
-        case 'assist': return `${EVENT_ICONS_BASE_PATH}assist.webp`;
-        case 'suspended': return `${EVENT_ICONS_BASE_PATH}suspended.webp`;
-        case 'injured': return `${EVENT_ICONS_BASE_PATH}injured.webp`;
-        case 'subbed-on': return `${EVENT_ICONS_BASE_PATH}subbed-on.webp`;
-        case 'subbed-off': return `${EVENT_ICONS_BASE_PATH}subbed-off.webp`;
-        case 'captain': return `${EVENT_ICONS_BASE_PATH}captain.webp`;
-        case 'penalty-score': return `${EVENT_ICONS_BASE_PATH}penalty-score.webp`;
-        case 'penalty-miss': return `${EVENT_ICONS_BASE_PATH}penalty-miss.webp`;
+        case 'goal': return `${EVENT_ICONS_BASE_PATH}goal.svg`;
+        case 'sub': return `${EVENT_ICONS_BASE_PATH}substitution.svg`;
+        case 'yellow': return `${EVENT_ICONS_BASE_PATH}yellow-card.svg`;
+        case 'red': return `${EVENT_ICONS_BASE_PATH}red-card.svg`;
+        case 'assist': return `${EVENT_ICONS_BASE_PATH}assist.svg`;
+        case 'suspended': return `${EVENT_ICONS_BASE_PATH}suspended.svg`;
+        case 'injured': return `${EVENT_ICONS_BASE_PATH}injured.svg`;
+        case 'subbed-on': return `${EVENT_ICONS_BASE_PATH}subbed-on.svg`;
+        case 'subbed-off': return `${EVENT_ICONS_BASE_PATH}subbed-off.svg`;
+        case 'captain': return `${EVENT_ICONS_BASE_PATH}captain.svg`;
+        case 'penalty-score': return `${EVENT_ICONS_BASE_PATH}penalty-score.svg`;
+        case 'penalty-miss': return `${EVENT_ICONS_BASE_PATH}penalty-miss.svg`;
         default: return '';
     }
 }

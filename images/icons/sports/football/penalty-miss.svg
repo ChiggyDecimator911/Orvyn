@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <circle cx="55" cy="57" r="39" fill="#f59e0b" stroke="#1e293b" stroke-width="5"/>
+  <text x="55" y="70" fill="#1e293b" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle">P</text>
+  <circle cx="91" cy="91" r="23" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+  <path d="m83 83 16 16m0-16L83 99" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round"/>
+</svg>
