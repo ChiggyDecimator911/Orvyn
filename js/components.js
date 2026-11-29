@@ -23,13 +23,112 @@ function getComponentPath() {
 }
 
 function isLoggedIn() {
-    return localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+    return Boolean(window.orvynCurrentUser);
 }
 
 function getCurrentUser() {
-    const userData = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
-    return userData ? JSON.parse(userData) : null;
+    return window.orvynCurrentUser || null;
 }
+
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Unable to load script: ${src}`));
+        document.head.append(script);
+    });
+}
+
+function enforceProfileSetup(client, user) {
+    if (!user || window.location.pathname.replace(/\/+$/, '').endsWith('/pages/components/profile.html')) {
+        return Promise.resolve();
+    }
+    if (window.profileSetupCheck) return window.profileSetupCheck;
+
+    window.profileSetupCheck = (async () => {
+        const { data: profile, error } = await client
+            .from('profiles')
+            .select('profile_setup_complete')
+            .eq('id', user.id)
+            .maybeSingle();
+        if (error) {
+            console.error('Unable to verify profile setup:', error);
+        }
+        if (!error && profile?.profile_setup_complete === true) return;
+
+        const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        const isAuthPage = /\/pages\/components\/(login|signup)\.html$/.test(window.location.pathname);
+        const nextPath = isAuthPage
+            ? new URL(getHomePath(), window.location.href).pathname
+            : currentPath;
+        const profileUrl = new URL(getRootPrefix() + 'pages/components/profile.html', window.location.href);
+        profileUrl.searchParams.set('flow', 'auth');
+        profileUrl.searchParams.set('next', nextPath);
+        window.location.replace(profileUrl.href);
+    })().finally(() => {
+        window.profileSetupCheck = null;
+    });
+    return window.profileSetupCheck;
+}
+
+async function initializeSupabase() {
+    const rootPrefix = getRootPrefix();
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js');
+    await loadScript(rootPrefix + 'js/supabase-config.js');
+    if (!window.supabase || !window.ORVYN_SUPABASE_URL || !window.ORVYN_SUPABASE_PUBLISHABLE_KEY) {
+        throw new Error('Supabase is missing its public project configuration.');
+    }
+
+    const client = window.supabase.createClient(
+        window.ORVYN_SUPABASE_URL,
+        window.ORVYN_SUPABASE_PUBLISHABLE_KEY
+    );
+    window.orvynSupabase = client;
+
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+    const user = data.session?.user || null;
+    window.orvynCurrentUser = user
+        ? {
+            id: user.id,
+            username: user.user_metadata?.username || user.email?.split('@')[0] || 'Member',
+            email: user.email,
+            role: 'user'
+        }
+        : null;
+
+    client.auth.onAuthStateChange((event, session) => {
+        window.orvynCurrentUser = session?.user
+            ? {
+                id: session.user.id,
+                username: session.user.user_metadata?.username || session.user.email?.split('@')[0] || 'Member',
+                email: session.user.email,
+                role: 'user'
+            }
+            : null;
+        updateNavbar();
+        if (event === 'SIGNED_IN' && session?.user) {
+            window.setTimeout(() => {
+                void enforceProfileSetup(client, session.user).catch((setupError) => {
+                    console.error('Unable to enforce profile setup:', setupError);
+                });
+            }, 0);
+        }
+    });
+
+    await enforceProfileSetup(client, user);
+    await loadScript(rootPrefix + 'js/community.js');
+    window.orvynCommunityReady.catch((error) => {
+        console.error('Community features are unavailable:', error);
+    });
+    return client;
+}
+
+window.orvynSupabaseReady = initializeSupabase().catch((error) => {
+    console.error('Unable to initialize Supabase:', error);
+    throw error;
+});
 
 async function loadNavbar() {
     const navbarPlaceholder = document.getElementById('navbar-placeholder');
@@ -82,13 +181,15 @@ function updateNavbar() {
     }
     
     if (user) {
+        const username = escapeHtml(user.username);
+        const avatar = escapeHtml(getUserAvatar(user));
         navButtons.innerHTML = `
             <div class="nav-profile-dropdown">
                 <button class="nav-profile-btn" onclick="toggleProfileDropdown()">
                     <div class="nav-profile-avatar" style="background-color: ${getUserAvatarColor(user)}">
-                        ${getUserAvatar(user)}
+                        ${avatar}
                     </div>
-                    <span class="nav-profile-name">${user.username}</span>
+                    <span class="nav-profile-name">${username}</span>
                     <span class="nav-profile-arrow">▼</span>
                 </button>
                 <div class="nav-profile-menu" id="navProfileMenu">
@@ -109,33 +210,21 @@ function updateNavbar() {
     }
 }
 
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
 function getUserAvatar(user) {
-    const userData = JSON.parse(localStorage.getItem('users') || '[]');
-    const fullUser = userData.find(u => u.username === user.username);
-    
-    if (fullUser && fullUser.profile && fullUser.profile.pfp) {
-        if (fullUser.profile.pfp.type === 'image') {
-            const pfpData = fullUser.profile.pfp.data;
-            const resolvedSrc = (pfpData.startsWith('data:') || pfpData.startsWith('http')) 
-                ? pfpData 
-                : getRootPrefix() + pfpData.replace(/^(\.\.\/)+/, '');
-            return `<img src="${resolvedSrc}" alt="${user.username}" class="avatar-img">`;
-        } else {
-            return fullUser.profile.pfp.letter || user.username.charAt(0).toUpperCase();
-        }
-    }
-    
     return user.username.charAt(0).toUpperCase();
 }
 
 function getUserAvatarColor(user) {
-    const userData = JSON.parse(localStorage.getItem('users') || '[]');
-    const fullUser = userData.find(u => u.username === user.username);
-    
-    if (fullUser && fullUser.profile && fullUser.profile.pfp && fullUser.profile.pfp.color) {
-        return fullUser.profile.pfp.color;
-    }
-    
     return '#3b82f6';
 }
 
@@ -143,10 +232,18 @@ function getProfilePath() {
     return getRootPrefix() + 'pages/components/profile.html';
 }
 
-function logout() {
+async function logout() {
+    try {
+        await window.orvynSupabaseReady;
+        const { error } = await window.orvynSupabase.auth.signOut();
+        if (error) throw error;
+    } catch (error) {
+        console.error('Error logging out:', error);
+        alert(error.message || 'Unable to log out. Please try again.');
+        return;
+    }
     localStorage.removeItem('currentUser');
     sessionStorage.removeItem('currentUser');
-    alert('You have been logged out');
     window.location.href = getHomePath();
 }
 

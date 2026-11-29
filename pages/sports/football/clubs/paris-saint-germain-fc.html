@@ -43,7 +43,6 @@
             <!-- Tab Navigation -->
             <nav class="tabs-container">
                 <button class="tab-btn active" data-tab="details">Details</button>
-                <button class="tab-btn" data-tab="history">History</button>
                 <button class="tab-btn" data-tab="trophies">Trophies</button>
                 <button class="tab-btn" data-tab="squad">Squad</button>
             </nav>
@@ -89,25 +88,14 @@
                 </div>
             </div>
 
-            <!-- Tab Content: History -->
-            <div id="history" class="tab-pane">
+            <!-- Tab Content: Trophies -->
+            <div id="trophies" class="tab-pane">
                 <div class="wiki-section">
                     <div class="section-header">
-                        <h3>Club History</h3>
+                        <h3>Major Trophies</h3>
                     </div>
                     <div class="section-content">
-                        <div class="history-timeline" style="border-left: 2px solid var(--border); margin: 1rem 0 2rem 1.5rem; padding-left: 2.5rem; position: relative;">
-                            <div class="history-item" style="margin-bottom: 2.5rem; position: relative;">
-                                <div style="width: 14px; height: 14px; background: #ce1126; border-radius: 50%; position: absolute; left: -33px; top: 4px; border: 3px solid var(--surface); box-shadow: 0 0 0 2px #ce1126;"></div>
-                                <h4 style="color: var(--primary-color); font-family: 'Unbounded', sans-serif; margin-bottom: 0.5rem; font-size: 1.1rem;">1970: The Foundation</h4>
-                                <p style="line-height: 1.6; color: var(--text-secondary); font-size: 0.95rem;">Paris Saint-Germain was founded on August 12, 1970, following the merger of Paris FC and Stade Saint-Germain.</p>
-                            </div>
-                            <div class="history-item" style="position: relative;">
-                                <div style="width: 14px; height: 14px; background: #004170; border-radius: 50%; position: absolute; left: -33px; top: 4px; border: 3px solid var(--surface); box-shadow: 0 0 0 2px #004170;"></div>
-                                <h4 style="color: var(--primary-color); font-family: 'Unbounded', sans-serif; margin-bottom: 0.5rem; font-size: 1.1rem;">Present: French Dominance</h4>
-                                <p style="line-height: 1.6; color: var(--text-secondary); font-size: 0.95rem;">With a total of 60 trophies, PSG is the most successful club in French history, dominating Ligue 1 for the past decade.</p>
-                            </div>
-                        </div>
+                        <div id="trophies-container"></div>
                     </div>
                 </div>
             </div>

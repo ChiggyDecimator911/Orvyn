@@ -17,6 +17,7 @@
 @import url('components/player-stats.css');
 @import url('components/searchbar.css');
 @import url('components/dropdowns.css');
+@import url('components/community.css');
 
 /* Pages */
 @import url('pages/home.css');

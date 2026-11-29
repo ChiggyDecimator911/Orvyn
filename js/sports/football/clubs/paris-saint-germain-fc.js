@@ -6,29 +6,50 @@
 const clubData = {
     squads: {
         "2024-25": [
-            { pos: "GK", name: "Gianluigi Donnarumma", age: 26, nat: "Italy", number: 99 },
-            { pos: "DF", name: "Marquinhos", age: 31, nat: "Brazil", number: 5 },
-            { pos: "DF", name: "Achraf Hakimi", age: 26, nat: "Morocco", number: 2 },
-            { pos: "DF", name: "Nuno Mendes", age: 22, nat: "Portugal", number: 25 },
-            { pos: "MF", name: "Vitinha", age: 25, nat: "Portugal", number: 17 },
-            { pos: "MF", name: "João Neves", age: 20, nat: "Portugal", number: 8 },
-            { pos: "FW", name: "Ousmane Dembélé", age: 28, nat: "France", number: 10 },
-            { pos: "FW", name: "Bradley Barcola", age: 22, nat: "France", number: 29 }
+            { pos: "GK", name: "Gianluigi Donnarumma", playerHref: "../players/gianluigi-donnarumma.html", age: 26, nat: "Italy", number: 99 },
+            { pos: "DF", name: "Marquinhos", playerHref: "../players/marquinhos.html", age: 31, nat: "Brazil", number: 5 },
+            { pos: "DF", name: "Achraf Hakimi", playerHref: "../players/achraf-hakimi.html", age: 26, nat: "Morocco", number: 2 },
+            { pos: "DF", name: "Nuno Mendes", playerHref: "../players/nuno-mendes.html", age: 22, nat: "Portugal", number: 25 },
+            { pos: "MF", name: "Vitinha", playerHref: "../players/vitinha.html", age: 25, nat: "Portugal", number: 17 },
+            { pos: "MF", name: "João Neves", playerHref: "../players/joao-neves.html", age: 20, nat: "Portugal", number: 8 },
+            { pos: "FW", name: "Ousmane Dembélé", playerHref: "../players/masour-ousmane-dembele.html", age: 28, nat: "France", number: 10 },
+            { pos: "FW", name: "Bradley Barcola", playerHref: "../players/bradley-barcola.html", age: 22, nat: "France", number: 29 }
         ],
         "2023-24": [
-            { pos: "GK", name: "Gianluigi Donnarumma", age: 25, nat: "Italy", number: 99 },
-            { pos: "DF", name: "Marquinhos", age: 30, nat: "Brazil", number: 5 },
-            { pos: "DF", name: "Milan Škriniar", age: 29, nat: "Slovakia", number: 37 },
-            { pos: "MF", name: "Manuel Ugarte", age: 23, nat: "Uruguay", number: 4 },
-            { pos: "MF", name: "Warren Zaïre-Emery", age: 18, nat: "France", number: 33 },
-            { pos: "FW", name: "Kylian Mbappé", age: 25, nat: "France", number: 7 },
-            { pos: "FW", name: "Randal Kolo Muani", age: 25, nat: "France", number: 26 }
+            { pos: "GK", name: "Gianluigi Donnarumma", playerHref: "../players/gianluigi-donnarumma.html", age: 25, nat: "Italy", number: 99 },
+            { pos: "DF", name: "Marquinhos", playerHref: "../players/marquinhos.html", age: 30, nat: "Brazil", number: 5 },
+            { pos: "DF", name: "Milan Škriniar", playerHref: "../players/milan-skriniar.html", age: 29, nat: "Slovakia", number: 37 },
+            { pos: "MF", name: "Manuel Ugarte", playerHref: "../players/manuel-ugarte.html", age: 23, nat: "Uruguay", number: 4 },
+            { pos: "MF", name: "Warren Zaïre-Emery", playerHref: "../players/warren-zaire-emery.html", age: 18, nat: "France", number: 33 },
+            { pos: "FW", name: "Kylian Mbappé", playerHref: "../players/kylian-mbappe.html", age: 25, nat: "France", number: 7 },
+            { pos: "FW", name: "Randal Kolo Muani", playerHref: "../players/randal-kolo-muani.html", age: 25, nat: "France", number: 26 }
         ]
     },
     trophies: [
-        { title: "Ligue 1", count: 12, years: "1985–86, 1993–94, 2012–13, 2013–14, 2014–15, 2015–16, 2017–18, 2018–19, 2019–20, 2021–22, 2022–23, 2023–24" },
-        { title: "Coupe de France", count: 15, years: "1981–82, 1982–83, 1992–93, 1994–95, 1997–98, 2003–04, 2005–06, 2009–10, 2014–15, 2015–16, 2016–17, 2017–18, 2019–20, 2020–21, 2023–24" },
-        { title: "UEFA Cup Winners' Cup", count: 1, years: "1995–96" }
+        {
+            title: "Ligue 1 McDonald's",
+            season: "24/25",
+            seasonHref: "#",
+            runnerUp: "RC Lens",
+            runnerUpHref: "#",
+            count: 13
+        },
+        {
+            title: "UEFA Champions League",
+            season: "24/25",
+            seasonHref: "../europe/continental/ucl/ucl20242025.html",
+            runnerUp: "Inter Milan",
+            runnerUpHref: "#",
+            count: 1
+        },
+        {
+            title: "Coupe de France",
+            season: "23/24",
+            seasonHref: "#",
+            runnerUp: "AS Monaco",
+            runnerUpHref: "../clubs/as-monaco-fc.html",
+            count: 15
+        }
     ]
 };
 
@@ -54,7 +75,7 @@ function renderSquad(year = "2024-25") {
                     ${squad.map(p => `
                         <tr>
                             <td><strong>${p.pos}</strong></td>
-                            <td>${p.name}</td> 
+                            <td><a class="club-squad-player-link" href="${p.playerHref}">${p.name}</a></td>
                             <td>${p.age}</td>
                             <td>${p.nat}</td>
                             <td>${p.number || '-'}</td>
@@ -69,13 +90,25 @@ function renderSquad(year = "2024-25") {
 function renderTrophies() {
     const container = document.getElementById('trophies-container');
     if (!container) return;
-    
-    container.innerHTML = clubData.trophies.map(t => `
-        <div class="story-card" style="margin-bottom: 1rem; border-left: 3px solid #f59e0b;">
-            <h4 style="margin-bottom: 0.5rem; color: #f59e0b;">${t.title} (${t.count})</h4>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.4;">${t.years}</p>
+
+    container.innerHTML = `
+        <div class="club-trophy-table" role="table" aria-label="PSG trophies">
+            <div class="club-trophy-row club-trophy-header" role="row">
+                <span role="columnheader">Competition</span>
+                <span role="columnheader">Season</span>
+                <span role="columnheader">2nd place</span>
+                <span role="columnheader">Total trophies</span>
+            </div>
+            ${clubData.trophies.map(trophy => `
+                <div class="club-trophy-row" role="row">
+                    <a class="club-trophy-competition" role="cell" href="${trophy.seasonHref}">${trophy.title}</a>
+                    <span role="cell">${trophy.season}</span>
+                    <a class="club-trophy-runner-up" role="cell" href="${trophy.runnerUpHref}">${trophy.runnerUp}</a>
+                    <strong role="cell">${trophy.count}</strong>
+                </div>
+            `).join('')}
         </div>
-    `).join('');
+    `;
 }
 
 function initTabs() {
@@ -95,8 +128,11 @@ function initTabs() {
     });
 
     // Restore last active tab
-    const savedTab = localStorage.getItem('activeClubTab') || 'details';
-    activateTab(savedTab);
+    const savedTab = localStorage.getItem('activeClubTab');
+    const validTabs = new Set([...tabPanes].map(pane => pane.id));
+    const initialTab = validTabs.has(savedTab) ? savedTab : 'details';
+    if (savedTab === 'history') localStorage.removeItem('activeClubTab');
+    activateTab(initialTab);
 }
 
 function initSquadDropdown() {

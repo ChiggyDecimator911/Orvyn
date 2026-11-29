@@ -12,7 +12,7 @@
 <body>
     <div id="navbar-placeholder"></div>
 
-    <main class="container card-detail">
+    <main class="container card-detail" data-community-type="card" data-community-id="pokemon/me/asc/asc-009" data-community-name="Bayleef">
         <div class="page-header">
             <button class="back-btn" onclick="navigateTo('../ascended-heroes.html')">← Ascended Heroes</button>
                 <h2>Bayleef</h2>
@@ -78,6 +78,17 @@
                         <div><dt>Rarity</dt><dd>Uncommon</dd></div>
                     </dl>
                 </section>
+
+                <section class="card-island card-collector" aria-labelledby="collectorTitle">
+                    <div class="card-collector__heading">
+                        <div>
+                            <p class="card-island__eyebrow">Your collection</p>
+                            <h2 id="collectorTitle">Card variants</h2>
+                        </div>
+                        <p class="card-collector__total" id="collectionTotal" aria-live="polite"></p>
+                    </div>
+                    <div class="card-collector__variants" id="cardVariants"></div>
+                </section>
             </div>
         </div>
     </main>
@@ -101,6 +112,27 @@
             resistance: null,
             retreatCost: ["colorless", "colorless"]
         };
+        const cardVariants = [
+            {
+                id: "normal",
+                title: "Normal",
+                subtitle: "Found in Booster Packs",
+                color: "#e5bd45"
+            },
+            {
+                id: "energy-pattern",
+                title: "Energy Pattern",
+                subtitle: "Found in Booster Packs",
+                color: "#e7ebf2"
+            },
+            {
+                id: "friend-ball-pattern",
+                title: "Friend Ball Pattern",
+                subtitle: "Found in Booster Packs",
+                color: "#83c341"
+            }
+        ];
+        window.orvynCardVariants = cardVariants;
         const energyTypes = {
             grass: { label: "Grass", placeholder: "G" },
             fire: { label: "Fire", placeholder: "F" },

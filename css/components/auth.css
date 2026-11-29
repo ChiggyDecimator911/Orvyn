@@ -120,6 +120,21 @@
     display: block;
 }
 
+.auth-message {
+    min-height: 1.4em;
+    margin: 0 0 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.auth-message[data-state="error"] {
+    color: var(--error);
+}
+
+.auth-message[data-state="success"] {
+    color: var(--success);
+}
+
 @media (max-width: 768px) {
     .auth-box {
         padding: 2rem 1.5rem;

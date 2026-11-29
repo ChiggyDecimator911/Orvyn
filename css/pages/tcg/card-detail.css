@@ -318,6 +318,103 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.card-collector__heading,
+.card-collector__variant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.card-collector__heading {
+    margin-bottom: 1rem;
+}
+
+.card-collector__heading h2 {
+    margin: 0;
+}
+
+.card-collector__total {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.card-collector__variants {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.card-collector__variant {
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--variant-color) 30%, transparent);
+    border-left: 3px solid var(--variant-color);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--variant-color) 7%, var(--surface-light));
+}
+
+.card-collector__details {
+    min-width: 0;
+}
+
+.card-collector__variant-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+.card-collector__variant-subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+}
+
+.card-collector__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.card-collector__button,
+.card-collector__quantity {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.card-collector__button {
+    background: var(--surface-light);
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.card-collector__button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--variant-color) 35%, var(--surface-light));
+}
+
+.card-collector__button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.card-collector__quantity {
+    min-width: 42px;
+    padding: 0 0.5rem;
+    border-color: transparent;
+    background: rgba(0, 0, 0, 0.16);
+    font-weight: 700;
+    text-align: center;
+}
+
 @media (max-width: 900px) {
     .card-detail__layout {
         grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr);
@@ -363,6 +460,20 @@
 
     .card-detail__stats dd {
         margin-top: 0;
+    }
+
+    .card-collector__variant {
+        padding: 0.75rem;
+    }
+
+    .card-collector__controls {
+        gap: 0.25rem;
+    }
+
+    .card-collector__button,
+    .card-collector__quantity {
+        width: 34px;
+        height: 34px;
     }
 
     .card-move__heading {

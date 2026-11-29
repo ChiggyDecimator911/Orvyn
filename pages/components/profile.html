@@ -15,7 +15,7 @@
     <main class="container profile-page">
         <div class="page-header">
             <button class="back-btn" onclick="navigateTo(getHomePath())">← Home</button>
-            <h2>Your Profile</h2>
+            <h2>Your Orvyn Profile</h2>
             <p class="subtitle">Everything about your Orvyn identity</p>
         </div>
 
@@ -36,10 +36,19 @@
                     </div>
                     <p class="profile-handle" id="profileHandle">@username</p>
                 </div>
+                <button class="nav-btn profile-edit-trigger" id="profileEditTrigger" type="button">Edit profile</button>
             </div>
 
             <div class="profile-details">
                 <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4>About</h4>
+                        <p class="detail-note" id="profileBio">No bio yet.</p>
+                        <div>
+                            <h5 class="profile-subheading">Interests</h5>
+                            <div class="interest-tags" id="profileInterests"><span class="profile-muted">Add a few interests to get started.</span></div>
+                        </div>
+                    </div>
                     <div class="detail-card">
                         <h4>Account</h4>
                         <ul class="detail-list">
@@ -48,19 +57,95 @@
                             <li><span>Member Since</span><span id="profileJoined">-</span></li>
                         </ul>
                     </div>
-
-                    <div class="detail-card">
-                        <h4>Status</h4>
-                        <p class="detail-note" id="profileStatus">Ready to explore Orvyn.</p>
-                        <div class="detail-chip" id="profileRoleChip">Standard Member</div>
-                    </div>
                 </div>
+            </div>
+
+            <div class="profile-edit-panel hidden" id="profileEditPanel">
+                <form class="profile-editor" id="profileEditor">
+                    <div class="profile-editor-heading">
+                        <div>
+                            <h3 id="profileEditorTitle">Edit your profile</h3>
+                            <p class="detail-note">Make this space yours. Profile details are visible to other Orvyn visitors.</p>
+                        </div>
+                        <button class="text-button" id="profileEditorCancel" type="button">Cancel</button>
+                    </div>
+                    <div class="profile-editor-grid">
+                        <div class="form-group">
+                            <label for="profileAvatarUrl">Profile picture URL</label>
+                            <input type="url" id="profileAvatarUrl" name="avatar_url" placeholder="https://example.com/image.jpg" autocomplete="url">
+                            <label for="profileAvatarFile">Or upload a profile picture</label>
+                            <input type="file" id="profileAvatarFile" name="avatar_file" accept="image/png,image/jpeg,image/webp,image/gif">
+                            <small>PNG, JPG, WebP, or GIF, up to 5 MB.</small>
+                            <img class="profile-editor-avatar-preview" id="profileAvatarPreview" alt="Profile picture preview" hidden>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileBannerUrl">Banner image URL</label>
+                            <input type="url" id="profileBannerUrl" name="banner_url" placeholder="https://example.com/banner.jpg" autocomplete="url">
+                            <label for="profileBannerFile">Or upload a banner</label>
+                            <input type="file" id="profileBannerFile" name="banner_file" accept="image/png,image/jpeg,image/webp,image/gif">
+                            <small>PNG, JPG, WebP, or GIF, up to 5 MB.</small>
+                            <img class="profile-editor-banner-preview" id="profileBannerPreview" alt="Banner preview" hidden>
+                        </div>
+                        <div class="form-group profile-editor-wide">
+                            <label for="profileBioInput">Bio</label>
+                            <textarea id="profileBioInput" name="bio" maxlength="280" rows="3" placeholder="A little about what you love..."></textarea>
+                            <small>Up to 280 characters.</small>
+                        </div>
+                        <div class="form-group profile-editor-wide">
+                            <label for="profileInterestsInput">Interests</label>
+                            <input type="text" id="profileInterestsInput" name="interests" maxlength="400" placeholder="Football, Pokémon, science">
+                            <small>Separate your interests with commas. These are personal tags, not your member role.</small>
+                        </div>
+                    </div>
+                    <p class="profile-form-message" id="profileFormMessage" role="status"></p>
+                    <button class="submit-btn" id="profileSaveButton" type="submit">Save profile</button>
+                </form>
+
+                <section class="profile-security hidden" id="profileSecurity" aria-labelledby="profileSecurityTitle">
+                    <div class="profile-security-heading">
+                        <h3 id="profileSecurityTitle">Account security</h3>
+                        <p class="detail-note">Manage the email address and password used to sign in.</p>
+                    </div>
+                    <div class="profile-security-grid">
+                        <form class="profile-security-form" id="profileEmailForm">
+                            <h4>Change email</h4>
+                            <div class="form-group">
+                                <label for="profileNewEmail">New email address</label>
+                                <input type="email" id="profileNewEmail" name="email" autocomplete="email" required>
+                            </div>
+                            <p class="profile-form-message" id="profileEmailMessage" role="status" aria-live="polite"></p>
+                            <button class="submit-btn" id="profileEmailSaveButton" type="submit">Update email</button>
+                        </form>
+                        <form class="profile-security-form" id="profilePasswordForm">
+                            <h4>Change password</h4>
+                            <p class="detail-note">Enter and confirm your new password. If Supabase requires a recent sign-in, log in again and retry.</p>
+                            <div class="form-group">
+                                <label for="profileNewPassword">New password</label>
+                                <input type="password" id="profileNewPassword" name="new-password" autocomplete="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileConfirmPassword">Confirm new password</label>
+                                <input type="password" id="profileConfirmPassword" name="confirm-password" autocomplete="new-password" required>
+                            </div>
+                            <p class="profile-form-message" id="profilePasswordMessage" role="status" aria-live="polite"></p>
+                            <button class="submit-btn" id="profilePasswordSaveButton" type="submit">Update password</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+            <div class="profile-shelves" aria-label="Your highest-rated items">
+                <section class="profile-shelf" aria-labelledby="topCardsTitle">
+                    <div class="profile-shelf-heading"><div><p class="eyebrow">Your ratings</p><h3 id="topCardsTitle">Top-rated cards</h3></div><span class="shelf-count" id="cardShelfCount">0</span></div>
+                    <div class="profile-shelf-grid" id="cardShelf"></div>
+                </section>
             </div>
         </section>
 
         <section class="profile-empty hidden" id="profileEmpty">
             <h3>You’re not signed in</h3>
             <p>Log in to see your profile, banner, and account details.</p>
+            <p id="profileError" class="error-message" role="status"></p>
             <button class="nav-btn" id="profileLoginBtn">Log In / Sign Up</button>
         </section>
     </main>

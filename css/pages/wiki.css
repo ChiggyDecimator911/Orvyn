@@ -163,6 +163,24 @@ main {
 }
 
 @media (max-width: 768px) {
+    .player-stats-header {
+        align-items: flex-start;
+    }
+
+    .player-trophy-table,
+    .player-stats-table {
+        overflow-x: auto;
+    }
+
+    .player-trophy-row {
+        grid-template-columns: 180px 100px 170px 150px 110px;
+        min-width: 710px;
+    }
+
+    .player-season-teams {
+        grid-template-columns: 1fr;
+    }
+
     .club-hero-card {
         flex-direction: column;
         text-align: center;
@@ -896,6 +914,377 @@ main {
     width: 100px;
     height: 100px;
     object-fit: contain;
+}
+
+.club-trophy-table {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.club-trophy-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(90px, 0.7fr) minmax(150px, 1.3fr) minmax(100px, 0.8fr);
+    align-items: center;
+    min-height: 58px;
+    border-bottom: 1px solid var(--border);
+}
+
+.club-trophy-row:last-child {
+    border-bottom: 0;
+}
+
+.club-trophy-row > * {
+    padding: 0.85rem 1rem;
+}
+
+.club-trophy-header {
+    min-height: 44px;
+    color: var(--text-secondary);
+    background: var(--surface-light);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.club-trophy-row strong {
+    color: var(--primary-color);
+}
+
+.club-trophy-competition,
+.club-trophy-runner-up {
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.club-trophy-competition:hover,
+.club-trophy-runner-up:hover {
+    color: var(--primary-color);
+}
+
+.club-squad-player-link {
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.club-squad-player-link:hover {
+    color: var(--primary-color);
+}
+
+.player-hero-avatar {
+    display: grid;
+    width: 140px;
+    height: 140px;
+    flex: 0 0 140px;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: 1px solid color-mix(in srgb, var(--primary-color) 60%, var(--border));
+    border-radius: 50%;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+.player-hero-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.player-hero-card::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: -120px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.24), transparent 68%);
+    pointer-events: none;
+}
+
+.player-club-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0.35rem 0.7rem;
+    color: white;
+    background: var(--primary-color);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.player-club-badge:hover {
+    background: var(--secondary-color);
+}
+
+.match-info-grid .info-item {
+    transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.match-info-grid .info-item:hover {
+    border-color: color-mix(in srgb, var(--primary-color) 55%, var(--border));
+    background: color-mix(in srgb, var(--primary-color) 7%, var(--surface));
+    transform: translateY(-2px);
+}
+
+.match-info-grid .info-icon {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 25%, transparent);
+}
+
+.player-trophy-table,
+.player-stats-table {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.player-trophy-row,
+.player-stats-row {
+    display: grid;
+    align-items: center;
+    min-height: 58px;
+    border-bottom: 1px solid var(--border);
+}
+
+.player-trophy-row {
+    grid-template-columns: minmax(180px, 1.8fr) minmax(100px, 0.7fr) minmax(170px, 1.2fr) minmax(150px, 1.1fr) minmax(110px, 0.7fr);
+}
+
+.player-trophy-row:last-child {
+    border-bottom: 0;
+}
+
+.player-trophy-row > *,
+.player-stats-row > * {
+    padding: 0.85rem 0.75rem;
+    box-sizing: border-box;
+}
+
+.player-trophy-header,
+.player-stats-header-row,
+.player-stats-row.player-stats-header {
+    min-height: 44px;
+    color: var(--text-secondary);
+    background: var(--surface-light);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.player-trophy-row strong,
+.player-stats-row strong {
+    color: var(--primary-color);
+}
+
+.player-trophy-link {
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.player-trophy-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-profile-item {
+    width: 100%;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.player-season-teams {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.player-team-group {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    min-height: 52px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.player-team-label {
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.player-team-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.player-team-list a {
+    padding: 0.35rem 0.65rem;
+    color: var(--text-primary);
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.player-team-list a:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.player-stats-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.player-stats-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.player-stats-table {
+    width: 100%;
+    min-width: 850px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.player-stats-table th,
+.player-stats-table td {
+    width: 12.5%;
+    padding: 0.9rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    box-sizing: border-box;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.player-stats-table th:first-child,
+.player-stats-table td:first-child {
+    width: 25%;
+    text-align: left;
+}
+
+.player-stats-table th {
+    min-height: 44px;
+    color: var(--text-secondary);
+    background: var(--surface-light);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.player-stats-table td {
+    color: var(--text-primary);
+}
+
+.player-stats-table td:not(:first-child) {
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+.player-stats-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.club-trophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.club-trophy-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    min-height: 112px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.club-trophy-count {
+    display: grid;
+    width: 64px;
+    height: 112px;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.club-trophy-copy {
+    min-width: 0;
+    padding: 1rem;
+}
+
+.club-trophy-copy h4 {
+    margin: 0 0 0.5rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.club-trophy-copy p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .player-hero-card {
+        align-items: center;
+    }
+
+    .player-hero-avatar {
+        width: 100px;
+        height: 100px;
+        flex-basis: 100px;
+        font-size: 1.6rem;
+    }
+
+    .club-trophy-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .club-trophy-table {
+        overflow-x: auto;
+    }
+
+    .club-trophy-row {
+        grid-template-columns: 180px 90px 150px 110px;
+        min-width: 530px;
+    }
 }
 
 .player-event-text {
